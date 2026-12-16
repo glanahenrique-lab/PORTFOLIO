@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gabriel Lana — Sport-Luxury Portfolio | Design, Engenharia &amp; IA</title>
+  <meta name="description" content="Portfólio de Gabriel Henrique de Lana Soares — Designer Multimídia, AI Builder e estudante de Engenharia Mecânica." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Sora:wght@200;300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"><div id="scroll-progress-fill"></div></div>
+  <canvas id="bg-3d-canvas" aria-hidden="true"></canvas>
+  <canvas id="track-canvas" aria-hidden="true"></canvas>
+
+  <!-- Discreet Precision Cursor -->
+  <div id="luxury-cursor" aria-hidden="true">
+    <div class="cursor-halo"></div>
+    <div class="cursor-dot"></div>
+  </div>
+
+  <!-- Frosted Glass Navbar + Track Mode Toggle -->
+  <header class="nav-wrap">
+    <nav id="nav-glass" class="nav-glass" aria-label="Navegação principal">
+      <a href="#inicio" class="nav-brand">
+        <span class="brand-accent"></span>
+        <span>GABRIEL LANA</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#perfil" class="is-active">Perfil</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#trajetoria">Trajetória</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+
+      <button id="track-toggle" class="track-toggle" type="button" aria-pressed="false">
+        TRACK: OFF
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===================================================================
+         HERO: FULL-BLEED PEARL SUPERCAR + OBSIDIAN CONTRAST + PARALLAX SHEEN
+         =================================================================== -->
+    <section id="inicio" class="hero" data-band="dark">
+      <div id="hero-parallax-bg" class="hero-bg-layer" aria-hidden="true">
+        <img src="./assets/hero-car-hd.jpg" alt="" class="hero-bg-img" />
+      </div>
+      <div class="hero-mist-veil" aria-hidden="true"></div>
+      <div id="hero-sheen" class="hero-sheen" aria-hidden="true"></div>
+
+      <div class="container hero-top-meta">
+        <span class="hero-telemetry-tag">CONTAGEM / BH — MG</span>
+        <span class="hero-telemetry-tag">DESIGN × ENGENHARIA × IA</span>
+      </div>
+
+      <div class="container hero-bottom-content">
+        <div class="hero-headline-group">
+          <span class="micro-label">Designer Multimídia &amp; AI Builder</span>
+          <h1 class="hero-title">GABRIEL <strong>LANA</strong></h1>
+          <p class="hero-subtitle">
+            Performance analítica da Engenharia Mecânica unida ao design visual agressivo,
+            motion graphics e desenvolvimento rápido de produtos digitais (SaaS) com Inteligência Artificial.
+          </p>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#projetos" class="btn-sport">
+            <span>Explorar Projetos</span>
+            <span>↗</span>
+          </a>
+          <a href="#contato" class="btn-sport btn-sport-ghost">
+            <span>Contato</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         01 / PERFIL & CLOSE-UPS (ESCURO — IMPACTO CARBONO)
+         =================================================================== -->
+    <section id="perfil" class="band-dark" data-band="dark">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="micro-label">01 / Especificações</span>
+            <h2 class="section-heading">Precisão técnica.<br />Presença visual.</h2>
+          </div>
+          <p class="section-lead">
+            Estudante do 9º período de Engenharia Mecânica com perfil híbrido entre design,
+            motion e desenvolvimento de produtos digitais de ponta a ponta — da interface ao deploy em nuvem.
+          </p>
+        </div>
+
+        <!-- Pure-Black Interactive Speedometer / Telemetry Cockpit -->
+        <div class="cockpit-cluster" data-reveal>
+          <div class="speedo-dial-wrap">
+            <canvas id="speedo-canvas" width="600" height="600" aria-label="Velocímetro interativo"></canvas>
+            <div class="speedo-center-readout">
+              <span id="speedo-gear" class="speedo-gear">GEAR N</span>
+              <div id="speedo-kmh" class="speedo-kmh">000</div>
+              <span class="speedo-unit">KM / H</span>
+            </div>
+          </div>
+
+          <div class="cockpit-info">
+            <div>
+              <span class="micro-label" style="margin-bottom: 10px;">Telemetria Interativa // Cockpit</span>
+              <h3 class="cockpit-title">Performance em tempo real</h3>
+            </div>
+
+            <div class="cockpit-stats-row">
+              <div class="cockpit-stat">
+                <span>ROTAÇÃO</span>
+                <strong id="stat-rpm">920 RPM</strong>
+              </div>
+              <div class="cockpit-stat">
+                <span>TURBO BOOST</span>
+                <strong id="stat-boost">0.0 BAR</strong>
+              </div>
+              <div class="cockpit-stat">
+                <span>MODO DINÂMICO</span>
+                <strong id="stat-mode">LUXURY GT</strong>
+              </div>
+            </div>
+
+            <div class="cockpit-controls">
+              <button id="throttle-btn" class="btn-sport throttle-btn" type="button">
+                <span>Segure para Acelerar</span>
+                <span>⚡</span>
+              </button>
+              <span class="cockpit-hint">Dica: rolar a página rápido também acelera o velocímetro e o fundo 3D.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="telemetry-strip" data-reveal>
+          <div class="telemetry-card">
+            <span>SPEC 01 • PERFIL</span>
+            <strong>Design + IA + Código</strong>
+            <small>Produtos digitais end-to-end</small>
+          </div>
+          <div class="telemetry-card">
+            <span>SPEC 02 • FORMAÇÃO</span>
+            <strong>Eng. Mecânica</strong>
+            <small>9º período • Anhanguera (2027)</small>
+          </div>
+          <div class="telemetry-card">
+            <span>SPEC 03 • ATUAL</span>
+            <strong>Projetos HVAC / CAD</strong>
+            <small>GO Grupo Orlando Engenharia</small>
+          </div>
+          <div class="telemetry-card">
+            <span>SPEC 04 • ENTREGAS</span>
+            <strong>5+ Projetos Reais</strong>
+            <small>SaaS, ABNT NBR 16401 e Branding</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         02 / PROJETOS SELECIONADOS (CLARO PÉROLA — CARDS OBSIDIAN CONTRASTE)
+         =================================================================== -->
+    <section id="projetos" class="band-light" data-band="light">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="micro-label">02 / Projetos Selecionados</span>
+            <h2 class="section-heading">Produtos digitais<br />de alta performance.</h2>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filtrar projetos">
+            <button class="filter-btn is-active" data-filter="all" type="button">Todos</button>
+            <button class="filter-btn" data-filter="saas" type="button">SaaS &amp; IA</button>
+            <button class="filter-btn" data-filter="engenharia" type="button">Engenharia</button>
+            <button class="filter-btn" data-filter="design" type="button">Design &amp; Motion</button>
+          </div>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Featured: AUREO -->
+          <article class="project-card is-featured" data-reveal data-tilt-sheen data-project-card data-category="saas" data-project-id="aureo" tabindex="0" role="button">
+            <div>
+              <div class="project-meta-top">
+                <span class="project-index">01 • SAAS FINANCEIRO</span>
+                <span class="project-circle">↗</span>
+              </div>
+              <h3 class="project-title">AUREO — Controle Financeiro</h3>
+              <p class="project-desc">
+                Aplicação web completa para gestão financeira pessoal com foco em clareza visual,
+                fluxo de caixa, autenticação e banco de dados em nuvem.
+              </p>
+              <div class="pill-row">
+                <span class="pill-tag">Google AI Studio</span>
+                <span class="pill-tag">React / Vite</span>
+                <span class="pill-tag">Firebase</span>
+                <span class="pill-tag">Vercel</span>
+              </div>
+            </div>
+
+            <div class="featured-visual" aria-hidden="true">
+              <div class="vis-header">
+                <span>AUREO • FLUXO MENSAL</span>
+                <strong>CLOUD SAAS</strong>
+              </div>
+              <div class="vis-bars">
+                <span style="height: 36%;"></span>
+                <span style="height: 54%;"></span>
+                <span style="height: 44%;"></span>
+                <span class="is-gold" style="height: 80%;"></span>
+                <span style="height: 62%;"></span>
+                <span class="is-gold" style="height: 94%;"></span>
+                <span style="height: 72%;"></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02: HVAC -->
+          <article class="project-card" data-reveal data-tilt-sheen data-project-card data-category="engenharia" data-project-id="hvac" tabindex="0" role="button">
+            <div>
+              <div class="project-meta-top">
+                <span class="project-index">02 • ENGENHARIA &amp; AUTOMAÇÃO</span>
+                <span class="project-circle">↗</span>
+              </div>
+              <h3 class="project-title">Calculadora Carga Térmica HVAC</h3>
+              <p class="project-desc">
+                Baseada na norma ABNT NBR 16401 (inspirada no Carrier HAP) para cálculos psicrométricos,
+                sombreamento solar, dutos e exportação automatizada em Excel.
+              </p>
+            </div>
+            <div class="pill-row">
+              <span class="pill-tag">ABNT NBR 16401</span>
+              <span class="pill-tag">Psicrometria</span>
+              <span class="pill-tag">Auto Excel</span>
+            </div>
+          </article>
+
+          <!-- 03: Progressão -->
+          <article class="project-card" data-reveal data-tilt-sheen data-project-card data-category="saas" data-project-id="progressao" tabindex="0" role="button">
+            <div>
+              <div class="project-meta-top">
+                <span class="project-index">03 • UX/UI &amp; DASHBOARDS</span>
+                <span class="project-circle">↗</span>
+              </div>
+              <h3 class="project-title">Progressão Pessoal &amp; Tarefas</h3>
+              <p class="project-desc">
+                Aplicativo de organização pessoal e metas aliado à prototipagem de dashboards
+                com visões distintas para coordenadores e colaboradores.
+              </p>
+            </div>
+            <div class="pill-row">
+              <span class="pill-tag">UX / UI</span>
+              <span class="pill-tag">Web / Desktop</span>
+              <span class="pill-tag">Gestão</span>
+            </div>
+          </article>
+
+          <!-- 04: Neivis & Motion -->
+          <article class="project-card" data-reveal data-tilt-sheen data-project-card data-category="design" data-project-id="neivis" tabindex="0" role="button">
+            <div>
+              <div class="project-meta-top">
+                <span class="project-index">04 • BRANDING &amp; MOTION</span>
+                <span class="project-circle">↗</span>
+              </div>
+              <h3 class="project-title">Marca Neivis &amp; Motion Design</h3>
+              <p class="project-desc">
+                Identidade visual da marca esportiva Neivis, artes para eventos, ilustrações vetoriais
+                e edições de vídeo com foco em ritmo visual e pós-produção.
+              </p>
+            </div>
+            <div class="pill-row">
+              <span class="pill-tag">Photoshop</span>
+              <span class="pill-tag">Illustrator</span>
+              <span class="pill-tag">Motion &amp; Vídeo</span>
+            </div>
+          </article>
+
+          <!-- 05: Mini Jogos -->
+          <article class="project-card" data-reveal data-tilt-sheen data-project-card data-category="saas" data-project-id="minijogos" tabindex="0" role="button">
+            <div>
+              <div class="project-meta-top">
+                <span class="project-index">05 • GAMIFICAÇÃO &amp; IA</span>
+                <span class="project-circle">↗</span>
+              </div>
+              <h3 class="project-title">Mini Jogos Interativos</h3>
+              <p class="project-desc">
+                Experimentos interativos explorando lógica de programação, mecânicas de engajamento
+                e iteração rápida com ferramentas de Inteligência Artificial generativa.
+              </p>
+            </div>
+            <div class="pill-row">
+              <span class="pill-tag">JavaScript</span>
+              <span class="pill-tag">Game Logic</span>
+              <span class="pill-tag">IA Generativa</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         03 / TRAJETÓRIA (ESCURO OBSIDIAN — MASTER-DETAIL INTERATIVO)
+         =================================================================== -->
+    <section id="trajetoria" class="band-dark" data-band="dark">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="micro-label">03 / Currículo Interativo</span>
+            <h2 class="section-heading">Experiência &amp;<br />formação.</h2>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Alternar trajetória">
+            <button class="filter-btn is-active" data-timeline-tab="experiencia" type="button">Experiência (3)</button>
+            <button class="filter-btn" data-timeline-tab="formacao" type="button">Formação &amp; Cursos (3)</button>
+          </div>
+        </div>
+
+        <div class="timeline-grid" data-reveal>
+          <div id="timeline-selector" class="timeline-list" role="tablist"></div>
+          <div id="timeline-detail" class="timeline-detail" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         04 / COMPETÊNCIAS & STACK (CLARO PÉROLA — TACHOMETER MATRIX)
+         =================================================================== -->
+    <section id="stack" class="band-light" data-band="light">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="micro-label">04 / Competências</span>
+            <h2 class="section-heading">Stack técnico<br />&amp; idiomas.</h2>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filtrar competências">
+            <button class="filter-btn is-active" data-skill-tab="design" type="button">Design &amp; Motion</button>
+            <button class="filter-btn" data-skill-tab="dev" type="button">Dev &amp; IA</button>
+            <button class="filter-btn" data-skill-tab="engenharia" type="button">Engenharia &amp; Idiomas</button>
+          </div>
+        </div>
+
+        <div id="skills-grid" class="skills-grid" data-reveal></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         05 / CONTATO & BRIEFING (ESCURO OBSIDIAN)
+         =================================================================== -->
+    <section id="contato" class="band-dark" data-band="dark">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="micro-label">05 / Contato Direto</span>
+            <h2 class="section-heading">Vamos acelerar<br />seu próximo projeto.</h2>
+          </div>
+          <p class="section-lead">
+            Aberto a projetos de inovação em programação, design multimídia, edição de vídeos e Inteligência Artificial.
+          </p>
+        </div>
+
+        <div class="contact-grid" data-reveal>
+          <div class="contact-card">
+            <span class="micro-label">Canais Diretos</span>
+            <div class="channel-list">
+              <button id="copy-email-btn" class="channel-row" data-email="glanahenrique@gmail.com" type="button">
+                <span>glanahenrique@gmail.com</span>
+                <small>Copiar</small>
+              </button>
+              <a href="https://wa.me/5531990002277" target="_blank" rel="noreferrer" class="channel-row">
+                <span>(31) 99000-2277</span>
+                <small>WhatsApp ↗</small>
+              </a>
+              <a href="https://www.linkedin.com/search/results/all/?keywords=Gabriel%20Lana" target="_blank" rel="noreferrer" class="channel-row">
+                <span>LinkedIn — Gabriel Lana</span>
+                <small>Perfil ↗</small>
+              </a>
+              <div class="channel-row" style="cursor: default;">
+                <span>Contagem / Belo Horizonte – MG</span>
+                <small>Brasil</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <span class="micro-label">Briefing Rápido</span>
+            <div class="topic-row" role="group" aria-label="Assunto">
+              <button class="topic-chip is-active" data-topic="Produto Digital / SaaS com IA" type="button">SaaS &amp; IA</button>
+              <button class="topic-chip" data-topic="Design Gráfico & Marca" type="button">Design &amp; Marca</button>
+              <button class="topic-chip" data-topic="Motion Graphics & Vídeo" type="button">Motion &amp; Vídeo</button>
+              <button class="topic-chip" data-topic="Oportunidade / Vaga" type="button">Oportunidade</button>
+            </div>
+
+            <textarea id="brief-message" class="brief-box" placeholder="Compartilhe brevemente sua ideia, projeto ou oportunidade..."></textarea>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+              <button id="send-whatsapp-btn" class="btn-sport" type="button">Enviar no WhatsApp ↗</button>
+              <button id="send-email-btn" class="btn-sport btn-sport-ghost" type="button">Abrir no E-mail ↗</button>
+            </div>
+          </div>
+        </div>
+
+        <footer class="footer-minimal">
+          <span>© 2026 Gabriel Henrique de Lana Soares</span>
+          <span>Designer Multimídia &amp; AI Builder • Contagem / BH</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Frosted Obsidian Project Detail Modal -->
+  <div id="project-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <span id="modal-badge" class="project-index">01 • PROJETO</span>
+        <button id="modal-close" class="modal-close" aria-label="Fechar">×</button>
+      </div>
+      <h3 id="modal-title" class="modal-title">Projeto</h3>
+      <div id="modal-tags" class="pill-row" style="margin-bottom: 18px;"></div>
+      <p id="modal-desc" class="modal-desc"></p>
+      <div id="modal-impact" class="modal-impact-grid"></div>
+      <ul id="modal-highlights" class="modal-highlights"></ul>
+      <a href="#contato" class="btn-sport" onclick="document.getElementById('modal-close').click()">
+        Conversar sobre este projeto ↗
+      </a>
+    </div>
+  </div>
+
+  <script defer src="./js/bundle.js"></script>
+</body>
+</html>

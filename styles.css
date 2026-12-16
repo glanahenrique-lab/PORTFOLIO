@@ -1,0 +1,1532 @@
+/* ==========================================================================
+   GABRIEL LANA — Sport-Luxury Editorial (Obsidian Carbon, Pearl & Brushed Bronze)
+   ========================================================================== */
+
+:root {
+  /* Core Palette: Deep Obsidian Carbon + Titanium Pearl + Brushed Bronze */
+  --obsidian: #08090C;
+  --obsidian-panel: #101217;
+  --obsidian-glass: rgba(14, 16, 21, 0.74);
+
+  --pearl: #EFF1F4;
+  --pearl-pure: #F8F9FB;
+  --mist: #DCE1E8;
+
+  /* Single Discreet Luxury Performance Accent: Brushed Bronze / Brake Caliper Gold */
+  --bronze: #C6A15B;
+  --bronze-bright: #DFBE7B;
+  --bronze-soft: rgba(198, 161, 91, 0.14);
+  --bronze-line: rgba(198, 161, 91, 0.5);
+
+  /* Ink & Borders */
+  --ink-light: #F4F5F8;
+  --ink-light-muted: #939AA8;
+  --ink-dark: #0D0F13;
+  --ink-dark-muted: #525966;
+
+  --border-dark: rgba(255, 255, 255, 0.09);
+  --border-dark-strong: rgba(255, 255, 255, 0.22);
+  --border-light: rgba(13, 15, 19, 0.1);
+  --border-light-strong: rgba(13, 15, 19, 0.22);
+
+  /* Typography: Aggressive Geometric Display + Crisp Mono Telemetry */
+  --font-display: 'Sora', system-ui, sans-serif;
+  --font-body: 'Manrope', system-ui, sans-serif;
+  --font-mono: 'Space Mono', monospace;
+
+  --radius-xl: 32px;
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-pill: 999px;
+
+  --ease-sport: cubic-bezier(0.16, 1, 0.3, 1);
+  --scroll-stretch: 1;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--obsidian);
+  color: var(--ink-light);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--obsidian);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Hairline Bronze Telemetry Progress Bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 300;
+  pointer-events: none;
+}
+
+#scroll-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--bronze), var(--bronze-bright));
+  transition: width 0.08s linear;
+}
+
+/* Full-Page 3D Architectural Parallax Canvas (Background) */
+#bg-3d-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+main {
+  position: relative;
+  z-index: 2;
+}
+
+/* Optional Subtle Speed-Line Canvas (Active in Track Mode) */
+#track-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+body.is-track-mode #track-canvas {
+  opacity: 1;
+}
+
+/* Discreet Precision Cursor */
+#luxury-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  will-change: transform;
+}
+
+#luxury-cursor.is-visible { opacity: 1; }
+
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--bronze-bright);
+  transform: translate(-50%, -50%);
+  position: absolute;
+}
+
+.cursor-halo {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(198, 161, 91, 0.55);
+  transform: translate(-50%, -50%);
+  position: absolute;
+  transition: width 0.35s var(--ease-sport), height 0.35s var(--ease-sport),
+              border-color 0.25s ease, background 0.25s ease;
+}
+
+#luxury-cursor.is-hover .cursor-halo {
+  width: 52px;
+  height: 52px;
+  background: rgba(198, 161, 91, 0.1);
+  border-color: var(--bronze-bright);
+}
+
+/* ==========================================================================
+   FLOATING FROSTED-GLASS NAVBAR + SPORT / TRACK SWITCH
+   ========================================================================== */
+.nav-wrap {
+  position: fixed;
+  top: 20px;
+  left: 0;
+  right: 0;
+  z-index: 150;
+  display: flex;
+  justify-content: center;
+  padding: 0 20px;
+  pointer-events: none;
+}
+
+.nav-glass {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 8px 10px 8px 22px;
+  border-radius: var(--radius-pill);
+  background: rgba(12, 14, 18, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.36);
+  transition: background 0.45s ease, border-color 0.45s ease;
+}
+
+.nav-glass.is-on-light {
+  background: rgba(244, 246, 249, 0.8);
+  border-color: rgba(13, 15, 19, 0.12);
+  box-shadow: 0 12px 34px rgba(13, 15, 19, 0.08);
+}
+
+.nav-brand {
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: color 0.35s ease;
+}
+
+.nav-glass.is-on-light .nav-brand { color: var(--ink-dark); }
+
+.brand-accent {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--bronze);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  list-style: none;
+}
+
+.nav-links a {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-light-muted);
+  transition: color 0.3s ease, background 0.3s ease;
+}
+
+.nav-glass.is-on-light .nav-links a { color: var(--ink-dark-muted); }
+
+.nav-links a:hover,
+.nav-links a.is-active {
+  color: var(--ink-light);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.nav-glass.is-on-light .nav-links a:hover,
+.nav-glass.is-on-light .nav-links a.is-active {
+  color: var(--ink-dark);
+  background: rgba(13, 15, 19, 0.06);
+}
+
+.track-toggle {
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--bronze-line);
+  background: var(--bronze-soft);
+  color: var(--bronze-bright);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.35s var(--ease-sport);
+}
+
+.nav-glass.is-on-light .track-toggle {
+  color: var(--ink-dark);
+}
+
+.track-toggle.is-active,
+.track-toggle:hover {
+  background: var(--bronze);
+  color: var(--obsidian);
+  border-color: var(--bronze);
+}
+
+/* ==========================================================================
+   FULL-SCREEN AGGRESSIVE SPORT-LUXURY HERO
+   ========================================================================== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 118px 0 54px;
+  background: var(--obsidian);
+}
+
+.hero-bg-layer {
+  position: absolute;
+  inset: -6%;
+  z-index: 0;
+  will-change: transform;
+}
+
+.hero-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 54%;
+  filter: contrast(1.12) saturate(0.88) brightness(0.92);
+  transition: filter 0.6s ease;
+}
+
+body.is-track-mode .hero-bg-img {
+  filter: contrast(1.22) saturate(0.96) brightness(0.86);
+}
+
+/* Dramatic High-Contrast Mist & Obsidian Vignette */
+.hero-mist-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(180deg,
+      rgba(10, 12, 16, 0.56) 0%,
+      rgba(220, 226, 234, 0.12) 26%,
+      rgba(8, 9, 12, 0.18) 54%,
+      rgba(8, 9, 12, 0.92) 96%,
+      #08090C 100%),
+    linear-gradient(90deg, rgba(8, 9, 12, 0.55) 0%, transparent 45%, rgba(8, 9, 12, 0.35) 100%);
+  pointer-events: none;
+}
+
+/* Bodywork Specular Light Sweep Following Mouse */
+.hero-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(
+    520px circle at var(--sheen-x, 52%) var(--sheen-y, 46%),
+    rgba(255, 255, 255, 0.18),
+    rgba(198, 161, 91, 0.09) 34%,
+    transparent 66%
+  );
+}
+
+.container {
+  width: min(1200px, 90vw);
+  margin: 0 auto;
+  position: relative;
+  z-index: 3;
+}
+
+.hero-top-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(244, 245, 248, 0.72);
+}
+
+.hero-telemetry-tag {
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(8, 9, 12, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(12px);
+}
+
+.hero-bottom-content {
+  margin-top: auto;
+  padding-top: 32vh;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 32px;
+}
+
+.hero-headline-group { max-width: 720px; }
+
+.micro-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--bronze-bright);
+  margin-bottom: 16px;
+}
+
+.micro-label::before {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: var(--bronze);
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(50px, 7.6vw, 108px);
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  transform: scaleY(var(--scroll-stretch));
+  transform-origin: left bottom;
+}
+
+.hero-title strong {
+  font-weight: 500;
+  color: var(--bronze-bright);
+}
+
+.hero-subtitle {
+  margin-top: 20px;
+  max-width: 500px;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.7;
+  color: rgba(244, 245, 248, 0.78);
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Precision Sport-Luxury Buttons */
+.btn-sport {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 28px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--bronze);
+  background: var(--bronze);
+  color: var(--obsidian);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.4s var(--ease-sport), background 0.35s ease, color 0.35s ease, box-shadow 0.4s ease;
+}
+
+.btn-sport:hover {
+  background: var(--ink-light);
+  border-color: var(--ink-light);
+  color: var(--obsidian);
+  transform: translateY(-2px);
+}
+
+.btn-sport-ghost {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: var(--ink-light);
+  backdrop-filter: blur(14px);
+}
+
+.btn-sport-ghost:hover {
+  background: var(--bronze);
+  border-color: var(--bronze);
+  color: var(--obsidian);
+}
+
+.btn-sport-dark {
+  background: var(--obsidian);
+  border-color: var(--obsidian);
+  color: var(--ink-light);
+}
+
+.btn-sport-dark:hover {
+  background: var(--bronze);
+  border-color: var(--bronze);
+  color: var(--obsidian);
+}
+
+.btn-sport-outline-dark {
+  background: transparent;
+  border-color: var(--border-light-strong);
+  color: var(--ink-dark);
+}
+
+.btn-sport-outline-dark:hover {
+  background: var(--obsidian);
+  border-color: var(--obsidian);
+  color: var(--ink-light);
+}
+
+/* ==========================================================================
+   ALTERNATING BANDS: OBSIDIAN CARBON <-> TITANIUM PEARL
+   ========================================================================== */
+.band-dark {
+  background: rgba(8, 9, 12, 0.72);
+  color: var(--ink-light);
+  padding: 116px 0;
+  position: relative;
+  border-top: 1px solid var(--border-dark);
+}
+
+/* Subtle Architectural Diagonal Pinstripes (Carbon Fiber Feel) */
+.band-dark::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #ffffff 0px,
+    #ffffff 1px,
+    transparent 1px,
+    transparent 14px
+  );
+}
+
+.band-light {
+  background: linear-gradient(180deg, var(--pearl-pure) 0%, var(--pearl) 55%, var(--mist) 100%);
+  color: var(--ink-dark);
+  padding: 116px 0;
+  position: relative;
+}
+
+.band-light .micro-label { color: #9A783D; }
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 28px;
+  margin-bottom: 56px;
+  flex-wrap: wrap;
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(34px, 4.6vw, 60px);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.section-lead {
+  max-width: 420px;
+  font-size: 14.5px;
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--ink-light-muted);
+}
+
+.band-light .section-lead { color: var(--ink-dark-muted); }
+
+/* ==========================================================================
+   INTERACTIVE PURE-BLACK SPEEDOMETER / TELEMETRY COCKPIT CLUSTER
+   ========================================================================== */
+.cockpit-cluster {
+  margin-bottom: 56px;
+  border-radius: var(--radius-xl);
+  background: #040507;
+  border: 1px solid rgba(198, 161, 91, 0.24);
+  padding: 36px;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 36px;
+  align-items: center;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  position: relative;
+  overflow: hidden;
+}
+
+.cockpit-cluster::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 22% 50%, rgba(198, 161, 91, 0.1), transparent 58%);
+  pointer-events: none;
+}
+
+.speedo-dial-wrap {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+}
+
+#speedo-canvas {
+  width: 300px;
+  height: 300px;
+  display: block;
+}
+
+.speedo-center-readout {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  padding-top: 14px;
+}
+
+.speedo-gear {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: var(--bronze-bright);
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(198, 161, 91, 0.35);
+  margin-bottom: 6px;
+}
+
+.speedo-kmh {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 56px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--ink-light);
+}
+
+.speedo-unit {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.26em;
+  color: var(--ink-light-muted);
+  margin-top: 4px;
+}
+
+.cockpit-info {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  position: relative;
+  z-index: 2;
+}
+
+.cockpit-title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(24px, 3vw, 34px);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  color: var(--ink-light);
+}
+
+.cockpit-stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.cockpit-stat {
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-dark);
+}
+
+.cockpit-stat span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  color: var(--ink-light-muted);
+  margin-bottom: 4px;
+}
+
+.cockpit-stat strong {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  color: var(--bronze-bright);
+}
+
+.cockpit-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.throttle-btn {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.throttle-btn.is-revving {
+  background: var(--bronze-bright);
+  border-color: var(--bronze-bright);
+  color: var(--obsidian);
+  box-shadow: 0 0 28px rgba(198, 161, 91, 0.42);
+  transform: scale(0.98);
+}
+
+.cockpit-hint {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: var(--ink-light-muted);
+}
+
+.detail-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: contrast(1.06) saturate(0.94);
+  transition: transform 0.9s var(--ease-sport), filter 0.6s ease;
+}
+
+.detail-frame:hover .detail-img {
+  transform: scale(1.06);
+  filter: contrast(1.12) saturate(1.02);
+}
+
+/* ==========================================================================
+   SECTION 01 (DARK — PERFORMANCE TELEMETRY + ASYMMETRIC CAR CLOSE-UPS)
+   ========================================================================== */
+.telemetry-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.telemetry-card {
+  padding: 24px 24px;
+  border-radius: var(--radius-lg);
+  background: var(--obsidian-panel);
+  border: 1px solid var(--border-dark);
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.4s ease, transform 0.45s var(--ease-sport);
+}
+
+.telemetry-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 36px;
+  height: 2px;
+  background: var(--bronze);
+  transition: width 0.5s var(--ease-sport);
+}
+
+.telemetry-card:hover {
+  border-color: var(--bronze-line);
+  transform: translateY(-4px);
+}
+
+.telemetry-card:hover::after { width: 100%; }
+
+.telemetry-card span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bronze);
+  margin-bottom: 10px;
+}
+
+.telemetry-card strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 20px;
+  color: var(--ink-light);
+  margin-bottom: 4px;
+}
+
+.telemetry-card small {
+  font-size: 12.5px;
+  color: var(--ink-light-muted);
+}
+
+/* Asymmetric Close-up Detail Gallery (Wheel, Headlight, Sculpted Roofline) */
+.detail-gallery {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr 1fr;
+  gap: 20px;
+  align-items: end;
+}
+
+.detail-frame {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid var(--border-dark);
+  background: #050608;
+  will-change: transform;
+  transition: border-color 0.45s ease;
+}
+
+.detail-frame:hover { border-color: var(--bronze-line); }
+
+.detail-frame.tall   { height: 390px; }
+.detail-frame.medium { height: 295px; }
+.detail-frame.wide   { height: 340px; }
+
+.detail-crop {
+  width: 100%;
+  height: 100%;
+  background-image: url('./assets/hero-car.jpg');
+  background-repeat: no-repeat;
+  filter: contrast(1.12) saturate(0.9);
+  transition: transform 0.9s var(--ease-sport), filter 0.6s ease;
+}
+
+.crop-wheel      { background-size: 295%; background-position: 58% 68%; }
+.crop-headlight  { background-size: 325%; background-position: 78% 58%; }
+.crop-silhouette { background-size: 195%; background-position: 42% 48%; }
+
+.detail-frame:hover .detail-crop {
+  transform: scale(1.08);
+  filter: contrast(1.18) saturate(1.02);
+}
+
+.detail-caption {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  padding: 11px 16px;
+  border-radius: var(--radius-pill);
+  background: rgba(8, 9, 12, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(16px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+}
+
+.detail-caption em {
+  font-style: normal;
+  color: var(--bronze-bright);
+}
+
+/* ==========================================================================
+   SECTION 02 (LIGHT TITANIUM PEARL — HIGH-CONTRAST PROJECTS SHOWCASE)
+   ========================================================================== */
+.filter-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 5px;
+  border-radius: var(--radius-pill);
+  background: rgba(13, 15, 19, 0.06);
+  border: 1px solid var(--border-light);
+}
+
+.band-dark .filter-bar {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--border-dark);
+}
+
+.filter-btn {
+  padding: 9px 17px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: transparent;
+  color: var(--ink-dark-muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.35s var(--ease-sport);
+}
+
+.band-dark .filter-btn { color: var(--ink-light-muted); }
+.filter-btn:hover { color: var(--ink-dark); }
+.band-dark .filter-btn:hover { color: var(--ink-light); }
+
+.filter-btn.is-active {
+  background: var(--obsidian);
+  color: var(--ink-light);
+}
+
+.band-dark .filter-btn.is-active {
+  background: var(--bronze);
+  color: var(--obsidian);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+/* Dark Obsidian Project Cards Floating on Titanium Pearl (Muro Escuro vs Carro Claro) */
+.project-card {
+  position: relative;
+  border-radius: var(--radius-xl);
+  background: var(--obsidian);
+  border: 1px solid rgba(13, 15, 19, 0.12);
+  padding: 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 320px;
+  cursor: pointer;
+  overflow: hidden;
+  color: var(--ink-light);
+  transition: transform 0.5s var(--ease-sport), border-color 0.4s ease, box-shadow 0.5s ease;
+}
+
+.project-card.is-featured {
+  grid-column: span 2;
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.project-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    380px circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(255, 255, 255, 0.11),
+    rgba(198, 161, 91, 0.08) 38%,
+    transparent 68%
+  );
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+}
+
+.project-card:hover::before { opacity: 1; }
+
+.project-card:hover {
+  border-color: var(--bronze);
+  box-shadow: 0 26px 60px rgba(8, 9, 12, 0.24);
+}
+
+.project-meta-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.project-index {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bronze-bright);
+}
+
+.project-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border-dark-strong);
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  color: var(--ink-light);
+  transition: transform 0.45s var(--ease-sport), background 0.35s ease, color 0.35s ease;
+}
+
+.project-card:hover .project-circle {
+  background: var(--bronze);
+  border-color: var(--bronze);
+  color: var(--obsidian);
+  transform: rotate(45deg) scale(1.06);
+}
+
+.project-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(24px, 2.5vw, 34px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  margin-bottom: 12px;
+}
+
+.project-desc {
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--ink-light-muted);
+  margin-bottom: 24px;
+}
+
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pill-tag {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-dark);
+  background: rgba(255, 255, 255, 0.04);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--ink-light-muted);
+}
+
+.featured-visual {
+  height: 224px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.015));
+  border: 1px solid var(--border-dark);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.vis-header {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-light-muted);
+}
+
+.vis-header strong { color: var(--bronze-bright); }
+
+.vis-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  height: 108px;
+}
+
+.vis-bars span {
+  flex: 1;
+  border-radius: 5px 5px 2px 2px;
+  background: rgba(255, 255, 255, 0.14);
+  transition: transform 0.6s var(--ease-sport);
+  transform-origin: bottom;
+}
+
+.vis-bars span.is-gold { background: var(--bronze); }
+.project-card:hover .vis-bars span { transform: scaleY(1.1); }
+
+/* ==========================================================================
+   SECTION 03 (DARK OBSIDIAN — MASTER-DETAIL TRAJETÓRIA & STACK)
+   ========================================================================== */
+.timeline-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.timeline-btn {
+  text-align: left;
+  padding: 22px 24px;
+  border-radius: var(--radius-lg);
+  background: var(--obsidian-panel);
+  border: 1px solid var(--border-dark);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition: all 0.4s var(--ease-sport);
+}
+
+.timeline-btn:hover {
+  border-color: var(--border-dark-strong);
+  transform: translateX(5px);
+}
+
+.timeline-btn.is-active {
+  border-color: var(--bronze);
+  background: linear-gradient(135deg, rgba(198, 161, 91, 0.14), rgba(16, 18, 23, 0.95));
+}
+
+.timeline-btn span {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--bronze-bright);
+}
+
+.timeline-btn strong {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 17px;
+  color: var(--ink-light);
+}
+
+.timeline-btn small {
+  font-size: 12.5px;
+  color: var(--ink-light-muted);
+}
+
+.timeline-detail {
+  padding: 40px;
+  border-radius: var(--radius-xl);
+  background: var(--obsidian-panel);
+  border: 1px solid var(--border-dark);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: opacity 0.35s ease;
+}
+
+.detail-period {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--bronze-bright);
+  margin-bottom: 10px;
+}
+
+.detail-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(26px, 3vw, 38px);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  color: var(--ink-light);
+  margin-bottom: 6px;
+}
+
+.detail-org {
+  font-size: 13.5px;
+  color: var(--ink-light-muted);
+  margin-bottom: 20px;
+}
+
+.detail-summary {
+  font-size: 15px;
+  line-height: 1.68;
+  color: var(--ink-light);
+  margin-bottom: 18px;
+}
+
+.detail-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 24px;
+}
+
+.detail-bullets li {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink-light-muted);
+  padding-left: 18px;
+  position: relative;
+}
+
+.detail-bullets li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 7px;
+  height: 1px;
+  background: var(--bronze);
+}
+
+/* ==========================================================================
+   SECTION 04 (LIGHT PEARL — TACHOMETER STACK MATRIX)
+   ========================================================================== */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.skill-card {
+  padding: 28px 30px;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--border-light);
+  transition: border-color 0.4s ease, transform 0.45s var(--ease-sport);
+}
+
+.skill-card:hover {
+  border-color: var(--bronze);
+  transform: translateY(-3px);
+}
+
+.skill-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.skill-top strong {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--ink-dark);
+}
+
+.skill-top span {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9A783D;
+}
+
+.skill-line-track {
+  height: 3px;
+  background: rgba(13, 15, 19, 0.1);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.skill-line-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--obsidian), var(--bronze));
+  transition: width 0.75s var(--ease-sport);
+}
+
+.skill-context {
+  font-size: 13px;
+  color: var(--ink-dark-muted);
+}
+
+/* ==========================================================================
+   SECTION 05 (DARK OBSIDIAN — CONTATO & BRIEFING RÁPIDO)
+   ========================================================================== */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 24px;
+}
+
+.contact-card {
+  padding: 38px;
+  border-radius: var(--radius-xl);
+  background: var(--obsidian-panel);
+  border: 1px solid var(--border-dark);
+}
+
+.channel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.channel-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-dark);
+  color: var(--ink-light);
+  text-decoration: none;
+  font-size: 14px;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  transition: border-color 0.35s ease, transform 0.4s var(--ease-sport), background 0.35s ease;
+}
+
+.channel-row:hover {
+  border-color: var(--bronze);
+  background: rgba(198, 161, 91, 0.08);
+  transform: translateX(4px);
+}
+
+.channel-row small {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--bronze-bright);
+}
+
+.topic-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0;
+}
+
+.topic-chip {
+  padding: 8px 15px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-dark-strong);
+  background: transparent;
+  color: var(--ink-light-muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s var(--ease-sport);
+}
+
+.topic-chip:hover,
+.topic-chip.is-active {
+  background: var(--bronze);
+  border-color: var(--bronze);
+  color: var(--obsidian);
+}
+
+.brief-box {
+  width: 100%;
+  min-height: 108px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-dark-strong);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--ink-light);
+  font-family: var(--font-body);
+  font-size: 14px;
+  resize: vertical;
+  outline: none;
+  margin-bottom: 18px;
+  transition: border-color 0.3s ease;
+}
+
+.brief-box:focus { border-color: var(--bronze); }
+
+.footer-minimal {
+  margin-top: 64px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-dark);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-light-muted);
+}
+
+/* ==========================================================================
+   PROJECT DETAIL MODAL
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: rgba(6, 7, 10, 0.78);
+  backdrop-filter: blur(20px);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s var(--ease-sport);
+}
+
+.modal-backdrop.is-open { opacity: 1; pointer-events: auto; }
+
+.modal-sheet {
+  width: min(680px, 94vw);
+  max-height: 88vh;
+  overflow-y: auto;
+  border-radius: var(--radius-xl);
+  background: var(--obsidian-panel);
+  border: 1px solid var(--bronze-line);
+  padding: 38px;
+  color: var(--ink-light);
+  transform: translateY(16px);
+  transition: transform 0.45s var(--ease-sport);
+}
+
+.modal-backdrop.is-open .modal-sheet { transform: translateY(0); }
+
+.modal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.modal-close {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border-dark-strong);
+  background: transparent;
+  color: var(--ink-light);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  background: var(--bronze);
+  border-color: var(--bronze);
+  color: var(--obsidian);
+}
+
+.modal-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(26px, 4vw, 40px);
+  text-transform: uppercase;
+  line-height: 1.08;
+  margin-bottom: 14px;
+}
+
+.modal-desc {
+  font-size: 14.5px;
+  line-height: 1.72;
+  color: var(--ink-light-muted);
+  margin-bottom: 22px;
+}
+
+.modal-impact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.impact-box {
+  padding: 15px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border-dark);
+}
+
+.impact-box strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 16px;
+  color: var(--bronze-bright);
+  margin-bottom: 3px;
+}
+
+.impact-box span {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-light-muted);
+}
+
+.modal-highlights {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 26px;
+}
+
+.modal-highlights li {
+  font-size: 14px;
+  line-height: 1.62;
+  color: var(--ink-light);
+  padding-left: 18px;
+  position: relative;
+}
+
+.modal-highlights li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 7px;
+  height: 1px;
+  background: var(--bronze);
+}
+
+/* Progressive Smooth Scroll Reveals */
+html.js-luxury [data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.85s var(--ease-sport), transform 0.85s var(--ease-sport);
+}
+
+html.js-luxury [data-reveal].is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 960px) {
+  .cockpit-cluster,
+  .cockpit-stats-row,
+  .telemetry-strip,
+  .detail-gallery,
+  .projects-grid,
+  .project-card.is-featured,
+  .timeline-grid,
+  .skills-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-card.is-featured { grid-column: span 1; }
+  .detail-frame.tall, .detail-frame.medium, .detail-frame.wide { height: 250px; }
+  .nav-links { display: none; }
+  .band-dark, .band-light { padding: 80px 0; }
+}

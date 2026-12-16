@@ -1,0 +1,10 @@
+{
+  "name": "kinetic-portfolio",
+  "version": "1.0.0",
+  "description": "Portfólio interativo 3D Parallax com tipografia cinética, shapes redondos e efeitos stretch",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs"
+  }
+}
